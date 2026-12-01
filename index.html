@@ -251,9 +251,9 @@
                                 <span class="fw-bold">१) कुल राजस्व रकम (Grand Total):</span>
                                 <span class="h4 fw-bold m-0 mono-num" style="color: var(--amount-grand);">Rs. <span id="revClassificationTotalDisplay">0</span></span>
                             </div>
-                            <!-- PART 2: KEY 3 TITLES SUBTOTAL -->
+                            <!-- PART 2: KEY 3 TITLES + RMIS SUBTOTAL -->
                             <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background: rgba(30, 64, 175, 0.05); border: 1px dashed var(--amount-main);">
-                                <span class="fw-bold text-primary" style="font-size: 0.9rem;">२) मुख्य ३ शीर्षक जम्मा (33341 + 14256 + 14225):</span>
+                                <span class="fw-bold text-primary" style="font-size: 0.9rem;">२) मुख्य शीर्षक जम्मा (33341 + 14256 + 14225 + RMIS):</span>
                                 <span class="h5 fw-bold m-0 mono-num" style="color: var(--amount-main);">Rs. <span id="keyThreeTitlesSubtotalDisplay">0</span></span>
                             </div>
                         </div>
@@ -390,7 +390,7 @@
         const v4 = parseFloat(document.getElementById('h14229').value) || 0;
         const v5 = parseFloat(document.getElementById('h15111').value) || 0;
         const v6 = parseFloat(document.getElementById('h14225').value) || 0;
-        const v7 = parseFloat(document.getElementById('hRims').value) || 0;
+        const v7 = parseFloat(document.getElementById('hRims').value) || 0;   // RMIS
         const v8 = parseFloat(document.getElementById('hAayakar').value) || 0; // Title 11111
         const v9 = parseFloat(document.getElementById('h11454').value) || 0;
         const chq = parseFloat(document.getElementById('chequeAmt').value) || 0;
@@ -399,8 +399,8 @@
         const grandTotal = v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9;
         document.getElementById('revClassificationTotalDisplay').innerText = grandTotal.toLocaleString();
 
-        // Part 2: Subtotal for 33341, 14256, and 14225
-        const keyThreeSubtotal = v1 + v2 + v6;
+        // Part 2: Subtotal for 33341, 14256, 14225 + RMIS
+        const keyThreeSubtotal = v1 + v2 + v6 + v7;
         document.getElementById('keyThreeTitlesSubtotalDisplay').innerText = keyThreeSubtotal.toLocaleString();
 
         let cashOnly = 0;
