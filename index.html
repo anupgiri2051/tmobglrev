@@ -74,6 +74,27 @@
             background-color: rgba(180, 83, 9, 0.03);
         }
 
+        .copy-mini-btn {
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-secondary);
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .copy-mini-btn:hover {
+            background: var(--gov-blue);
+            color: #ffffff;
+            border-color: var(--gov-blue);
+        }
+
         .theme-btn {
             background: var(--input-bg);
             border: 1px solid var(--border-color);
@@ -162,39 +183,72 @@
                         <label class="form-label small text-secondary fw-semibold mb-2">
                             मुख्य राजस्व शीर्षकहरु <span class="text-primary">(हाइलाइट गरिएका मुख्य शीर्षकहरू)</span>
                         </label>
+
                         <div class="row g-2 mb-3">
+                            <!-- 1. 33341 (With Copy) -->
                             <div class="col-4">
-                                <label class="small text-primary fw-bold mb-1">33341 (सवारी कर)*</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="small text-primary fw-bold m-0">33341 (सवारी कर)*</label>
+                                    <button type="button" class="copy-mini-btn" onclick="copyHeadValue('h33341', '33341')" title="रकम कपि गर्नुहोस्">
+                                        <i data-lucide="copy" style="width: 11px;"></i> Copy
+                                    </button>
+                                </div>
                                 <input type="number" id="h33341" class="form-control mono-num fw-bold highlight-head" value="0" oninput="update()">
                             </div>
+
+                            <!-- 2. 14256 (With Copy) -->
                             <div class="col-4">
-                                <label class="small text-primary fw-bold mb-1">14256 (अनुमतिपत्र)*</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="small text-primary fw-bold m-0">14256 (अनुमतिपत्र)*</label>
+                                    <button type="button" class="copy-mini-btn" onclick="copyHeadValue('h14256', '14256')" title="रकम कपि गर्नुहोस्">
+                                        <i data-lucide="copy" style="width: 11px;"></i> Copy
+                                    </button>
+                                </div>
                                 <input type="number" id="h14256" class="form-control mono-num fw-bold highlight-head" value="0" oninput="update()">
                             </div>
+
+                            <!-- 3. ३३३४१ पंजिकरण -->
                             <div class="col-4">
                                 <label class="small text-muted mb-1">३३३४१ पंजिकरण</label>
                                 <input type="number" id="hPanji" class="form-control mono-num fw-bold" value="0" oninput="update()">
                             </div>
+
+                            <!-- 4. 14229 -->
                             <div class="col-4">
                                 <label class="small text-muted mb-1">14229</label>
                                 <input type="number" id="h14229" class="form-control mono-num fw-bold" value="0" oninput="update()">
                             </div>
+
+                            <!-- 5. 15111 -->
                             <div class="col-4">
                                 <label class="small text-muted mb-1">15111</label>
                                 <input type="number" id="h15111" class="form-control mono-num fw-bold" value="0" oninput="update()">
                             </div>
+
+                            <!-- 6. 14225 (With Copy) -->
                             <div class="col-4">
-                                <label class="small text-primary fw-bold mb-1">14225 (सवारी दर्ता)*</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="small text-primary fw-bold m-0">14225 (सवारी दर्ता)*</label>
+                                    <button type="button" class="copy-mini-btn" onclick="copyHeadValue('h14225', '14225')" title="रकम कपि गर्नुहोस्">
+                                        <i data-lucide="copy" style="width: 11px;"></i> Copy
+                                    </button>
+                                </div>
                                 <input type="number" id="h14225" class="form-control mono-num fw-bold highlight-head" value="0" oninput="update()">
                             </div>
+
+                            <!-- 7. RMIS -->
                             <div class="col-4">
                                 <label class="small text-muted mb-1">RMIS</label>
                                 <input type="number" id="hRims" class="form-control mono-num fw-bold" value="0" oninput="update()">
                             </div>
+
+                            <!-- 8. 11111 -->
                             <div class="col-4">
                                 <label class="small fw-bold mb-1" style="color: #b45309 !important;">11111 (अ. आय कर)*</label>
                                 <input type="number" id="hAayakar" class="form-control mono-num fw-bold highlight-tax" value="0" oninput="update()">
                             </div>
+
+                            <!-- 9. 11454 -->
                             <div class="col-4">
                                 <label class="small text-muted mb-1">11454 (आयकर)</label>
                                 <input type="number" id="h11454" class="form-control mono-num fw-bold" value="0" oninput="update()">
@@ -299,6 +353,29 @@
         container.appendChild(t);
         lucide.createIcons();
         setTimeout(() => t.remove(), 3000);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+            fallbackCopy(text, successMsg);
+        }
+    }
+
+    function fallbackCopy(text, successMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg);
+    }
+
+    function copyHeadValue(inputId, label) {
+        const val = parseFloat(document.getElementById(inputId).value) || 0;
+        copyTextToClipboard(String(val), `${label} को रकम (${val.toLocaleString()}) कपि गरियो।`);
     }
 
     function initializeDenominations() {
