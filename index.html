@@ -74,24 +74,6 @@
             background-color: rgba(180, 83, 9, 0.03);
         }
 
-        #loginPage {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #0f3860 0%, #1e293b 100%);
-        }
-
-        .login-card {
-            background: #ffffff;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 380px;
-            padding: 2.5rem 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            color: #0f172a;
-        }
-
         .theme-btn {
             background: var(--input-bg);
             border: 1px solid var(--border-color);
@@ -145,30 +127,8 @@
 
     <div id="notificationContainer"></div>
 
-    <!-- LOGIN SCREEN -->
-    <div id="loginPage">
-        <div class="login-card text-center">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" alt="Emblem" height="60" class="mb-3">
-            <h6 class="fw-bold text-dark mb-0">नेपाल सरकार</h6>
-            <h5 class="fw-bold mb-1" style="color: var(--gov-blue);">यातायात व्यवस्था कार्यालय</h5>
-            <p class="small text-muted mb-4">बागलुङ • Daily Entry & Recon (आ.व. ८३/८४)</p>
-
-            <form onsubmit="handleLogin(event)">
-                <div class="text-start mb-3">
-                    <label class="form-label small text-secondary fw-semibold">User ID</label>
-                    <input type="text" id="loginUser" class="form-control" placeholder="admin" required>
-                </div>
-                <div class="text-start mb-4">
-                    <label class="form-label small text-secondary fw-semibold">Password</label>
-                    <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn w-100 fw-bold text-white py-2" style="background-color: var(--gov-blue);">लग-इन (Sign In)</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MAIN APP INTERFACE -->
-    <div id="appContainer" class="d-none">
+    <!-- MAIN APP INTERFACE (DAILY ENTRY & RECON) -->
+    <div id="appContainer">
         <header class="pro-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-3">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" height="42" alt="Emblem">
@@ -181,9 +141,6 @@
                 <button class="theme-btn" onclick="toggleTheme()">
                     <i data-lucide="sun" id="themeIcon" style="width: 16px;"></i>
                     <span id="themeLabel">Dark Mode</span>
-                </button>
-                <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 fw-semibold" onclick="handleLogout()">
-                    <i data-lucide="log-out" style="width: 15px;"></i> लग-आउट
                 </button>
             </div>
         </header>
@@ -326,9 +283,6 @@
     </div>
 
 <script>
-    const AUTH_USER = "admin";
-    const AUTH_PASS = "R522051";
-
     function toggleTheme() {
         const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
@@ -345,32 +299,6 @@
         container.appendChild(t);
         lucide.createIcons();
         setTimeout(() => t.remove(), 3000);
-    }
-
-    function handleLogin(e) {
-        e.preventDefault();
-        if (document.getElementById("loginUser").value === AUTH_USER && document.getElementById("loginPass").value === AUTH_PASS) {
-            sessionStorage.setItem("auth", "true");
-            checkAuth();
-            showToast("Authenticated");
-        } else {
-            showToast("Invalid Credentials");
-        }
-    }
-
-    function handleLogout() {
-        sessionStorage.removeItem("auth");
-        checkAuth();
-    }
-
-    function checkAuth() {
-        if (sessionStorage.getItem("auth") === "true") {
-            document.getElementById("loginPage").classList.add("d-none");
-            document.getElementById("appContainer").classList.remove("d-none");
-        } else {
-            document.getElementById("loginPage").classList.remove("d-none");
-            document.getElementById("appContainer").classList.add("d-none");
-        }
     }
 
     function initializeDenominations() {
@@ -487,7 +415,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         initializeDenominations();
-        checkAuth();
+        update();
         lucide.createIcons();
     });
 </script>
